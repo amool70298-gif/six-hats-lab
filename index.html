@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معمل القبعات الست</title>
+<meta name="claude:search" content="معمل افتراضي تفاعلي مصوّر باللغة العربية عن مشكلة الطالبة سارة التي أهملت دراستها بسبب الأجهزة الإلكترونية، ويُحل باستخدام إستراتيجية القبعات الست لدي بونو. تتنقل الطالبة بين محطات ملونة فيها رسوم إبداعية وأنشطة سهلة بالنقر: الحقائق، المشاعر، المخاطر، الفوائد، الأفكار، ثم خطة التزام أسبوعية. يشبه ورقة عمل صفية رقمية أو درساً تفاعلياً للمرحلة المتوسطة.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: illustrated storybook lab — sticky hat stepper on top, one big illustrated station per step, prev/next at the bottom */
+:root{
+  --bg:#F3F6FC; --paper:#FFFFFF; --ink:#1F2346; --muted:#5F678A; --line:#DFE4F2; --soft:#EEF1FB; --accent:#6C4DE6;
+  --white:#F7F8FC; --red:#EF4E5A; --black:#2B2D42; --yellow:#FFC233; --green:#22B573; --blue:#3D7BFA;
+  --skin:#F3CFA8; --wood:#C98B5B; --night:#26306A; --hatline:#1F2346;
+  --display:"Baloo Bhaijaan 2","Tajawal",Tahoma,sans-serif;
+  --body:"Tajawal","Baloo Bhaijaan 2",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13152A; --paper:#1D2042; --ink:#EEF0FF; --muted:#A6ACD0; --line:#30366A; --soft:#262A52; --accent:#9D86FF; --hatline:#C9CEF0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#13152A; --paper:#1D2042; --ink:#EEF0FF; --muted:#A6ACD0; --line:#30366A; --soft:#262A52; --accent:#9D86FF; --hatline:#C9CEF0; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.8;direction:rtl;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit}
+
+/* sticky stepper */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.stepper{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding-block:12px 10px;display:flex;flex-direction:column;gap:8px}
+.steps{display:flex;gap:6px;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.st{all:unset;cursor:pointer;flex:1;min-width:58px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:.78rem;font-weight:700;color:var(--muted);position:relative}
+.st svg{width:40px;height:32px;transition:transform .2s}
+.st:hover svg{transform:translateY(-3px) rotate(-4deg)}
+.st[aria-current="step"]{background:var(--paper);color:var(--ink);box-shadow:0 4px 14px rgba(31,35,70,.1)}
+.st:focus-visible{outline:3px solid var(--accent)}
+.st .ok{position:absolute;top:2px;left:8px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:.7rem;display:grid;place-items:center}
+.pbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--red));transition:width .5s}
+
+/* station card */
+.station{background:var(--paper);border-radius:28px;padding:clamp(18px,4vw,34px);display:flex;flex-direction:column;gap:26px;box-shadow:0 10px 30px rgba(31,35,70,.07);border:2px solid var(--line);animation:pop .45s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.hero > div{min-width:0;display:flex;flex-direction:column;gap:12px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.hero .art{order:-1}}
+.art svg{width:100%;height:auto;max-width:440px;display:block;margin-inline:auto}
+.tag{align-self:flex-start;background:var(--c,var(--accent));color:#fff;font-weight:700;font-size:.85rem;padding:2px 14px;border-radius:20px}
+.tag.light{color:var(--ink);border:2px solid var(--line)}
+.lead{color:var(--muted);font-size:1.05rem}
+.think{background:color-mix(in srgb,var(--c) 14%,var(--paper));border:2px dashed var(--c);border-radius:18px;padding:12px 16px;font-weight:500}
+.think b{font-family:var(--display)}
+
+/* intro bits */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{background:var(--soft);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.fact .i{font-size:1.6rem;line-height:1.2}
+.fact b{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.fact span{font-size:.85rem;color:var(--muted)}
+.problem{background:var(--accent);color:#fff;border-radius:22px;padding:18px 22px;font-family:var(--display);font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;text-align:center;position:relative}
+.problem small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;opacity:.85}
+.hatgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.hatgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hg{all:unset;cursor:pointer;background:color-mix(in srgb,var(--c) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;transition:transform .2s}
+.hg:hover{transform:translateY(-4px)}
+.hg:focus-visible{outline:3px solid var(--accent)}
+.hg svg{width:62px;height:48px}
+.hg b{font-family:var(--display);font-size:1.05rem}
+.hg span{font-size:.86rem;color:var(--muted);line-height:1.5}
+
+/* tasks */
+.task{display:flex;flex-direction:column;gap:14px}
+.task-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;flex:none}
+.c-white .num{background:var(--black)}
+.hint{color:var(--muted);font-size:.92rem}
+
+/* sliders */
+.sliders{display:grid;gap:14px}
+.sl{display:grid;grid-template-columns:44px 140px 1fr 70px;gap:10px;align-items:center;background:var(--soft);border-radius:18px;padding:10px 14px}
+.sl .ic{font-size:1.6rem;text-align:center}
+.sl b.v{font-family:var(--display);font-size:1.15rem;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sl{grid-template-columns:36px 1fr 60px}.sl input{grid-column:1/-1}}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.clock{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem;font-weight:700;text-align:center}
+.clock svg{width:min(120px,100%);height:auto}
+.verdict{border-radius:16px;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+.verdict.bad{background:color-mix(in srgb,var(--red) 15%,var(--paper));color:var(--red)}
+.verdict.ok{background:color-mix(in srgb,var(--green) 15%,var(--paper));color:var(--green)}
+
+/* quiz cards */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.q{background:var(--soft);border:2.5px solid transparent;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.q p{font-weight:500}
+.q .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q.right{border-color:var(--green)} .q.wrong{border-color:var(--red)}
+.q .fb{font-size:.88rem;font-weight:700}
+.q.right .fb{color:var(--green)} .q.wrong .fb{color:var(--red)}
+.big{all:unset;cursor:pointer;text-align:center;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 6px;font-weight:700;transition:transform .15s,background .15s}
+.big:hover{transform:scale(1.03)}
+.big:focus-visible{outline:3px solid var(--accent)}
+.big.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.big[disabled]{cursor:default;transform:none}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.people{grid-template-columns:1fr}}
+.person{background:var(--soft);border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.person svg{width:84px;height:84px}
+.person b{font-family:var(--display);font-size:1.1rem}
+.person .ask{font-size:.86rem;color:var(--muted);line-height:1.5}
+.emos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.emo{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:.75rem;font-weight:700;padding:6px 2px;border-radius:12px;background:var(--paper);border:2px solid transparent;transition:transform .15s}
+.emo span{font-size:1.7rem;line-height:1.2}
+.emo:hover{transform:scale(1.07)}
+.emo:focus-visible{outline:3px solid var(--accent)}
+.emo.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.person .chosen{font-weight:700;color:var(--red);min-height:1.6em}
+
+/* pick cards */
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pk{all:unset;cursor:pointer;background:var(--soft);border:2.5px solid transparent;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;transition:transform .15s,border-color .15s}
+.pk .em{font-size:2.2rem;line-height:1.2}
+.pk span:last-child{font-weight:500;line-height:1.5}
+.pk:hover{transform:translateY(-3px)}
+.pk:focus-visible{outline:3px solid var(--accent)}
+.pk.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--paper))}
+.pk.on::after{content:"✓";position:absolute;top:8px;left:10px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.c-black .pk.on{--c:var(--red)}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gauge svg{width:min(260px,100%);height:auto}
+.gauge b{font-family:var(--display);font-size:1.3rem}
+
+/* own idea */
+.own{display:flex;gap:10px;flex-wrap:wrap}
+.own input{flex:1;min-width:200px;font:inherit;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.own input:focus{outline:none;border-color:var(--green)}
+
+/* buttons */
+.btn{all:unset;cursor:pointer;background:var(--accent);color:#fff;font-family:var(--display);font-weight:700;font-size:1.05rem;padding:10px 26px;border-radius:16px;text-align:center;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.navbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.status{font-weight:700;color:var(--muted)}
+.status.done{color:var(--green)}
+
+/* plan */
+.summary{display:grid;gap:8px}
+.sum{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--c) 10%,var(--paper));border-radius:16px;padding:10px 14px;border-inline-start:6px solid var(--c)}
+.sum svg{width:38px;height:30px;flex:none;margin-top:2px}
+.sum div{min-width:0}
+.sum b{font-family:var(--display)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.day{background:var(--soft);border-radius:16px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.day b{font-family:var(--display);font-size:.95rem}
+.day .s{color:var(--blue);font-weight:700}
+.day .p{color:var(--red);font-weight:700}
+.cert{border:3px solid var(--blue);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 10%,var(--paper)),var(--paper))}
+.cert h3{font-size:1.5rem;text-align:center}
+.cert ul{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.cert .sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px dashed var(--line);padding-top:10px;color:var(--muted);font-size:.9rem}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:30px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:15}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="stepper">
+    <nav class="steps" id="steps" aria-label="مراحل المعمل"></nav>
+    <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+  </div>
+  <main id="stage"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<canvas class="confetti" id="cf"></canvas>
+
+<script>
+/* ================= data ================= */
+const HATS=[
+ {id:'white', name:'البيضاء', c:'var(--white)', solid:'#F7F8FC', role:'الحقائق', line:'ماذا نعرف بالأرقام؟', think:'فكّري مثل العالِمة: أرقام ومعلومات فقط، بلا آراء ولا مشاعر.'},
+ {id:'red',   name:'الحمراء', c:'var(--red)',   solid:'#EF4E5A', role:'المشاعر', line:'بماذا نشعر؟', think:'عبّري عن المشاعر بصدق، ولا تحتاجين إلى تبرير.'},
+ {id:'black', name:'السوداء', c:'var(--black)', solid:'#2B2D42', role:'المخاطر', line:'ما الذي قد يضر؟', think:'كوني الناقدة الحذرة: ما الأخطار إذا استمر الوضع هكذا؟'},
+ {id:'yellow',name:'الصفراء', c:'var(--yellow)',solid:'#FFC233', role:'الفوائد', line:'ما الجانب المشرق؟', think:'كوني المتفائلة الواقعية: الأجهزة فيها فوائد حقيقية إذا أحسنّا استخدامها.'},
+ {id:'green', name:'الخضراء', c:'var(--green)', solid:'#22B573', role:'الأفكار', line:'ما الحلول الجديدة؟', think:'أطلقي خيالك! اختاري أجمل الحلول وأضيفي فكرتك الخاصة.'},
+ {id:'blue',  name:'الزرقاء', c:'var(--blue)',  solid:'#3D7BFA', role:'الخطة', line:'ما القرار النهائي؟', think:'أنتِ قائدة الفريق: اجمعي ما توصلتِ إليه واصنعي خطة واضحة.'}
+];
+const FACTS=[
+ ['تقضي سارة نحو 6 ساعات يومياً أمام الشاشات.','f'],
+ ['الألعاب الإلكترونية كلها مضيعة للوقت.','o'],
+ ['انخفض معدل سارة من 92% إلى 71%.','f'],
+ ['سارة طالبة كسولة بطبعها.','o'],
+ ['تنام سارة قرابة الساعة الواحدة بعد منتصف الليل.','f'],
+ ['الهاتف أهم للطالبة من الكتاب.','o']
+];
+const PEOPLE=[
+ {n:'سارة',ask:'حين يُطلب منها ترك الهاتف',av:'sara'},
+ {n:'والدة سارة',ask:'حين ترى درجات ابنتها',av:'mom'},
+ {n:'المعلمة',ask:'حين ترى سارة شاردة في الحصة',av:'teacher'},
+ {n:'أنتِ',ask:'حين تفكرين في هذه المشكلة',av:'you'}
+];
+const EMOS=[['😟','قلق'],['😠','غضب'],['😢','حزن'],['😔','ذنب'],['😐','لا مبالاة'],['💪','عزيمة']];
+const RISKS=[['📉','تراجع الدرجات وضياع الفرص',3],['😴','قلة النوم وضعف التركيز',3],['👀','إرهاق العينين وآلام الرقبة',2],['🏠','البعد عن الأسرة والصديقات',2],['⚠️','محتوى غير مناسب أو أشخاص مجهولون',3],['🔁','التعلّق وصعوبة ترك الهاتف',3]];
+const BEN=[['منصات تعليمية تشرح الدروس','1'],['السهر لإنهاء مراحل اللعبة','0'],['تطبيق يذكّرها بمواعيد الواجبات','1'],['تصفح المقاطع القصيرة بلا توقف','0'],['تعلّم مهارة جديدة كالتصميم','1'],['الرد على الرسائل أثناء الحصة','0']];
+const IDEAS=[['📦','صندوق هواتف للعائلة يُقفل الساعة 9 مساءً'],['🍅','مذاكرة 25 دقيقة ثم راحة 5 دقائق'],['🎁','وقت الشاشة مكافأة بعد إنهاء الواجب'],['⏱️','تفعيل حدود وقت التطبيقات في الهاتف'],['👭','مجموعة مذاكرة مع الصديقات'],['🔌','شحن الهاتف خارج غرفة النوم'],['🏆','تحدٍّ أسبوعي مع العائلة لتقليل الشاشة'],['🎨','هواية بلا شاشة: رسم أو رياضة أو قراءة']];
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+const S={step:0,done:{},scr:6,study:0.75,sleep:6.5,fo:{},emo:{},risks:[],yb:{},ideas:[],own:[],limit:2,pstudy:2,off:'9:30'};
+try{const d=JSON.parse(localStorage.getItem('sara-hats-v2')||'null');if(d)Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem('sara-hats-v2',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* ================= art ================= */
+function hat(col,extra=''){return `<svg viewBox="0 0 64 48" aria-hidden="true" ${extra}>
+ <ellipse cx="32" cy="40" rx="29" ry="7" fill="${col}" stroke="var(--hatline)" stroke-width="1.6"/>
+ <path d="M15 40 L18 10 Q32 3 46 10 L49 40 Z" fill="${col}" stroke="var(--hatline)" stroke-width="1.6" stroke-linejoin="round"/>
+ <rect x="16.4" y="29" width="31.2" height="6" fill="rgba(0,0,0,.22)"/>
+ <path d="M22 14 L20.5 33" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg>`}
+
+const MOTIF={
+ white:`<g transform="translate(100,10)"><rect x="0" y="34" width="9" height="16" rx="2" fill="#3D7BFA"/><rect x="12" y="22" width="9" height="28" rx="2" fill="#EF4E5A"/><rect x="24" y="12" width="9" height="38" rx="2" fill="#22B573"/><circle cx="34" cy="16" r="12" fill="#fff" fill-opacity=".6" stroke="#1F2346" stroke-width="4"/><line x1="43" y1="25" x2="54" y2="36" stroke="#1F2346" stroke-width="6" stroke-linecap="round"/></g>`,
+ red:`<g transform="translate(102,6)"><path d="M24 44 C-8 24 4 -2 24 12 C44 -2 56 24 24 44Z" fill="#EF4E5A" stroke="#1F2346" stroke-width="2.5"/><path d="M12 16 Q14 10 20 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+ black:`<g transform="translate(104,8)"><path d="M24 2 L47 42 L1 42Z" fill="#FFC233" stroke="#1F2346" stroke-width="3" stroke-linejoin="round"/><rect x="21.5" y="15" width="5" height="15" rx="2.5" fill="#1F2346"/><circle cx="24" cy="36" r="3" fill="#1F2346"/></g>`,
+ yellow:`<g transform="translate(124,30)"><g stroke="#FFC233" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="-20" x2="0" y2="-28" transform="rotate(${a})"/>`).join('')}</g><circle r="15" fill="#FFC233" stroke="#1F2346" stroke-width="2.5"/><path d="M-6 3 Q0 9 6 3" stroke="#1F2346" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-4" r="2" fill="#1F2346"/><circle cx="5" cy="-4" r="2" fill="#1F2346"/></g>`,
+ green:`<g transform="translate(106,4)"><g stroke="#FFC233" stroke-width="4" stroke-linecap="round"><line x1="20" y1="-2" x2="20" y2="4"/><line x1="0" y1="8" x2="5" y2="12"/><line x1="40" y1="8" x2="35" y2="12"/></g><circle cx="20" cy="24" r="15" fill="#FFE27A" stroke="#1F2346" stroke-width="2.5"/><path d="M15 26 L20 31 L25 26" stroke="#1F2346" stroke-width="2" fill="none"/><rect x="13" y="38" width="14" height="10" rx="3" fill="#22B573" stroke="#1F2346" stroke-width="2.5"/></g>`,
+ blue:`<g transform="translate(106,4)"><rect x="2" y="6" width="38" height="46" rx="6" fill="#fff" stroke="#1F2346" stroke-width="2.5"/><rect x="12" y="1" width="18" height="10" rx="3" fill="#3D7BFA" stroke="#1F2346" stroke-width="2"/>${[20,31,42].map(y=>`<path d="M9 ${y} l3 3 l6 -6" stroke="#22B573" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="22" y1="${y}" x2="34" y2="${y}" stroke="#9AA3C7" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`
+};
+function hatArt(h){return `<svg viewBox="0 0 170 140" role="img" aria-label="رسم القبعة ${h.name}">
+ <circle cx="80" cy="76" r="60" fill="${h.solid}" fill-opacity="${h.id==='white'?'.0':'.18'}" ${h.id==='white'?'stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"':''}/>
+ <circle cx="30" cy="30" r="5" fill="${h.solid}" fill-opacity=".5"/><circle cx="150" cy="118" r="7" fill="${h.solid}" fill-opacity=".4"/>
+ <g transform="translate(22,52) scale(1.75)">${hat(h.solid).replace(/<\/?svg[^>]*>/g,'')}</g>${MOTIF[h.id]}</svg>`}
+
+const SARA_SCENE=`<svg viewBox="0 0 400 300" role="img" aria-label="رسم لسارة تسهر على هاتفها والكتب مغلقة والساعة الواحدة ليلاً">
+ <defs><radialGradient id="glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#7FE3FF" stop-opacity=".75"/><stop offset="1" stop-color="#7FE3FF" stop-opacity="0"/></radialGradient></defs>
+ <rect x="0" y="0" width="400" height="300" rx="34" fill="#E3E2FA"/>
+ <rect x="0" y="228" width="400" height="72" fill="#CFCBF2"/>
+ <rect x="262" y="28" width="112" height="92" rx="14" fill="#26306A" stroke="#fff" stroke-width="6"/>
+ <line x1="318" y1="28" x2="318" y2="120" stroke="#fff" stroke-width="5"/>
+ <circle cx="345" cy="58" r="15" fill="#FFE9A8"/><circle cx="352" cy="52" r="13" fill="#26306A"/>
+ <g fill="#fff"><circle cx="282" cy="50" r="2"/><circle cx="300" cy="88" r="1.6"/><circle cx="340" cy="100" r="2"/><circle cx="290" cy="104" r="1.4"/></g>
+ <g transform="translate(66,66)"><circle r="32" fill="#fff" stroke="#1F2346" stroke-width="5"/>
+  ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<line x1="0" y1="-24" x2="0" y2="-28" stroke="#1F2346" stroke-width="2.5" transform="rotate(${a})"/>`).join('')}
+  <line x1="0" y1="0" x2="0" y2="-21" stroke="#1F2346" stroke-width="3.5" stroke-linecap="round"/><line x1="0" y1="0" x2="7" y2="-12" stroke="#EF4E5A" stroke-width="4.5" stroke-linecap="round"/><circle r="3" fill="#1F2346"/></g>
+ <text x="66" y="124" text-anchor="middle" font-family="Baloo Bhaijaan 2, Tajawal, sans-serif" font-weight="800" font-size="17" fill="#1F2346">1:00 ليلاً</text>
+ <rect x="135" y="122" width="110" height="96" rx="24" fill="#5B8DEF"/>
+ <path d="M148 236 Q146 168 190 160 Q234 168 232 236 Z" fill="#7B5CE6"/>
+ <circle cx="190" cy="120" r="38" fill="#7B5CE6"/>
+ <ellipse cx="190" cy="126" rx="24" ry="27" fill="#F3CFA8"/>
+ <path d="M166 112 Q190 92 214 112" fill="#7B5CE6"/>
+ <ellipse cx="190" cy="140" rx="40" ry="32" fill="url(#glow)"/>
+ <path d="M178 128 q4 4 8 0 M194 128 q4 4 8 0" stroke="#1F2346" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="178" cy="137" rx="5" ry="2.5" fill="#F29A9A" opacity=".6"/><ellipse cx="202" cy="137" rx="5" ry="2.5" fill="#F29A9A" opacity=".6"/>
+ <path d="M184 146 q6 3 12 0" stroke="#1F2346" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ <path d="M178 197 L190 160 L202 197 Z" fill="url(#glow)"/>
+ <rect x="176" y="180" width="28" height="44" rx="6" fill="#1F2346"/><rect x="179.5" y="184" width="21" height="34" rx="3" fill="#7FE3FF"/>
+ <circle cx="174" cy="205" r="9" fill="#F3CFA8"/><circle cx="206" cy="205" r="9" fill="#F3CFA8"/>
+ <rect x="20" y="228" width="360" height="16" rx="6" fill="#C98B5B"/><rect x="40" y="244" width="12" height="44" fill="#A86E43"/><rect x="348" y="244" width="12" height="44" fill="#A86E43"/>
+ <rect x="36" y="196" width="84" height="14" rx="3" fill="#3D7BFA"/><rect x="42" y="210" width="74" height="18" rx="3" fill="#22B573"/><rect x="32" y="182" width="78" height="14" rx="3" fill="#FFC233"/>
+ <rect x="262" y="196" width="78" height="32" rx="5" fill="#fff" stroke="#1F2346" stroke-width="2.5"/>
+ <text x="301" y="218" text-anchor="middle" font-family="Tajawal, sans-serif" font-weight="700" font-size="15" fill="#1F2346">الواجب</text>
+ <path d="M325 188 l18 18 M343 188 l-18 18" stroke="#EF4E5A" stroke-width="5" stroke-linecap="round"/>
+ <g transform="translate(244,150)"><circle r="17" fill="#EF4E5A"/><path d="M0 7 C-12 -1 -6 -11 0 -5 C6 -11 12 -1 0 7Z" fill="#fff"/></g>
+ <g transform="translate(132,160)"><circle r="17" fill="#FFC233"/><text y="6" text-anchor="middle" font-family="Tajawal, sans-serif" font-weight="800" font-size="13" fill="#1F2346">99+</text></g>
+ <g transform="translate(250,108)"><circle r="14" fill="#22B573"/><path d="M-5 -7 L7 0 L-5 7Z" fill="#fff"/></g>
+</svg>`;
+
+const BALANCE=`<svg viewBox="0 0 320 200" role="img" aria-label="ميزان متوازن بين كتاب وهاتف">
+ <circle cx="160" cy="100" r="92" fill="#3D7BFA" fill-opacity=".12"/>
+ <path d="M160 40 L160 168" stroke="#1F2346" stroke-width="7" stroke-linecap="round"/>
+ <path d="M126 176 L194 176 L176 158 L144 158Z" fill="#7B5CE6" stroke="#1F2346" stroke-width="3" stroke-linejoin="round"/>
+ <line x1="66" y1="56" x2="254" y2="56" stroke="#1F2346" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="160" cy="44" r="10" fill="#FFC233" stroke="#1F2346" stroke-width="3"/>
+ <path d="M66 56 L44 112 M66 56 L88 112 M254 56 L232 112 M254 56 L276 112" stroke="#1F2346" stroke-width="2.5"/>
+ <path d="M36 112 Q66 134 96 112Z" fill="#22B573" stroke="#1F2346" stroke-width="3"/>
+ <path d="M224 112 Q254 134 284 112Z" fill="#EF4E5A" stroke="#1F2346" stroke-width="3"/>
+ <path d="M44 108 L66 98 L88 108 L88 86 L66 76 L44 86Z" fill="#fff" stroke="#1F2346" stroke-width="2.5" stroke-linejoin="round"/><line x1="66" y1="76" x2="66" y2="98" stroke="#1F2346" stroke-width="2.5"/>
+ <rect x="241" y="74" width="26" height="38" rx="5" fill="#1F2346"/><rect x="244.5" y="78" width="19" height="28" rx="2" fill="#7FE3FF"/>
+ <g fill="#FFC233"><path d="M30 40 l4 8 8 1 -6 6 2 8 -8 -4 -8 4 2 -8 -6 -6 8 -1z"/><path d="M286 30 l3 6 6 1 -4 4 1 6 -6 -3 -6 3 1 -6 -4 -4 6 -1z"/></g>
+</svg>`;
+
+function avatar(k){const hij={sara:'#7B5CE6',mom:'#2B8A7E',teacher:'#3D7BFA',you:'#FFC233'}[k];
+ return `<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="${hij}" fill-opacity=".18"/>
+ <path d="M16 84 Q16 56 42 54 Q68 56 68 84Z" fill="${hij}"/><circle cx="42" cy="36" r="22" fill="${hij}"/><ellipse cx="42" cy="40" rx="14" ry="16" fill="#F3CFA8"/>
+ ${k==='teacher'?'<circle cx="36" cy="38" r="5" fill="none" stroke="#1F2346" stroke-width="2"/><circle cx="48" cy="38" r="5" fill="none" stroke="#1F2346" stroke-width="2"/><line x1="41" y1="38" x2="43" y2="38" stroke="#1F2346" stroke-width="2"/>':''}
+ <circle cx="36" cy="38" r="2" fill="#1F2346"/><circle cx="48" cy="38" r="2" fill="#1F2346"/>
+ <path d="M37 47 q5 ${k==='you'?4:2} 10 0" stroke="#1F2346" stroke-width="2" fill="none" stroke-linecap="round"/>
+ ${k==='mom'?'<path d="M24 30 Q42 14 60 30" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none"/>':''}</svg>`}
+
+function clockArt(h,max,col,label){const p=Math.min(h/max,1),a=p*2*Math.PI,x=50+40*Math.sin(a),y=50-40*Math.cos(a),large=p>.5?1:0;
+ const arc=p>=1?`<circle cx="50" cy="50" r="40" fill="${col}"/>`:p>0?`<path d="M50 50 L50 10 A40 40 0 ${large} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="${col}"/>`:'';
+ return `<div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--paper)" stroke="var(--hatline)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="var(--soft)"/>${arc}<circle cx="50" cy="50" r="22" fill="var(--paper)"/><text x="50" y="57" text-anchor="middle" font-family="Baloo Bhaijaan 2, Tajawal, sans-serif" font-weight="800" font-size="20" fill="var(--ink)">${h}س</text></svg><span>${label}</span></div>`}
+
+/* ================= shell ================= */
+const STEPS=[{k:'intro',label:'البداية'},...HATS.map(h=>({k:h.id,label:h.name})),{k:'cert',label:'الشهادة'}];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
+function doneCount(){return HATS.filter(h=>S.done[h.id]).length}
+function complete(id,msg){if(S.done[id])return;S.done[id]=true;save();toast(msg);burst(20);renderSteps();const s=$('#status');if(s){s.textContent='✓ أنجزتِ هذه المحطة';s.classList.add('done')}}
+function renderSteps(){
+ $('#steps').innerHTML=STEPS.map((s,i)=>{const h=HATS.find(x=>x.id===s.k);
+  const ic=h?hat(h.solid):s.k==='intro'?`<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="6" width="40" height="38" rx="6" fill="#7B5CE6"/><rect x="18" y="12" width="28" height="4" rx="2" fill="#fff"/><rect x="18" y="20" width="20" height="4" rx="2" fill="#fff" fill-opacity=".7"/><circle cx="32" cy="34" r="5" fill="#FFC233"/></svg>`:`<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 4 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#FFC233" stroke="var(--hatline)" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  return `<button class="st" data-i="${i}" ${i===S.step?'aria-current="step"':''}>${h&&S.done[h.id]?'<span class="ok">✓</span>':''}${ic}<span>${s.label}</span></button>`}).join('');
+ $('#pbar').style.width=(doneCount()/6*100)+'%';
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)go(+b.dataset.i)});
+function go(i){S.step=Math.max(0,Math.min(STEPS.length-1,i));save();renderSteps();render();window.scrollTo({top:0,behavior:'smooth'})}
+function navbar(){const i=S.step,h=HATS[i-1];
+ return `<div class="navbar">${i>0?`<button class="btn ghost" data-go="${i-1}">→ السابق</button>`:'<span></span>'}
+  ${h?`<span class="status ${S.done[h.id]?'done':''}" id="status">${S.done[h.id]?'✓ أنجزتِ هذه المحطة':'أكملي النشاط لتحصلي على النجمة'}</span>`:''}
+  ${i<STEPS.length-1?`<button class="btn" data-go="${i+1}">${i===0?'ابدئي المعمل':'التالي'} ←</button>`:''}</div>`}
+function station(h,intro,body){return `<section class="station c-${h.id}" style="--c:${h.id==='white'?'#8A93B8':h.c}">
+ <div class="hero"><div><span class="tag ${h.id==='white'?'light':''}" style="--c:${h.c}">القبعة ${h.name}</span><h2>${h.role}: ${h.line}</h2><p class="lead">${intro}</p><div class="think"><b>كيف تفكّر هذه القبعة؟</b> ${h.think}</div></div><div class="art">${hatArt(h)}</div></div>
+ ${body}${navbar()}</section>`}
+function task(n,title,hint,inner){return `<div class="task"><div class="task-h"><span class="num">${n}</span><h3>${title}</h3>${hint?`<span class="hint">${hint}</span>`:''}</div>${inner}</div>`}
+
+/* ================= steps ================= */
+const V={};
+V.intro=()=>`<section class="station" style="--c:var(--accent)">
+ <div class="hero"><div><span class="tag">معمل افتراضي · التفكير الإبداعي</span><h1>سارة بين الشاشة والكتاب</h1>
+  <p class="lead">سارة طالبة في الصف الثاني المتوسط، وكانت من المتفوقات. منذ أن حصلت على هاتف جديد صارت تسهر عليه حتى الواحدة ليلاً، وتؤجل واجباتها، وتشرد في الحصص. والدتها قلقة، ومعلمتها لاحظت التغيّر.</p></div>
+  <div class="art">${SARA_SCENE}</div></div>
+ <div class="facts">
+  <div class="fact"><span class="i">📱</span><b>6 ساعات</b><span>شاشة يومياً</span></div>
+  <div class="fact"><span class="i">📚</span><b>45 دقيقة</b><span>مذاكرة يومياً</span></div>
+  <div class="fact"><span class="i">📉</span><b>92% ← 71%</b><span>المعدل</span></div>
+  <div class="fact"><span class="i">🌙</span><b>1:00</b><span>وقت النوم</span></div></div>
+ <div class="problem"><small>المشكلة التي سنحلها</small>كيف تستطيع سارة أن توازن بين الأجهزة الإلكترونية ودراستها؟</div>
+ ${task('؟','كيف يعمل المعمل؟','سنلبس ست قبعات، وكل قبعة تنظر إلى المشكلة بطريقة مختلفة',`<div class="hatgrid">${HATS.map((h,i)=>`<button class="hg" style="--c:${h.id==='white'?'#8A93B8':h.c}" data-go="${i+1}">${hat(h.solid)}<b>${h.name}</b><span>${h.role}: ${h.line}</span></button>`).join('')}</div>`)}
+ ${navbar()}</section>`;
+
+V.white=()=>station(HATS[0],'لنجمع المعلومات الدقيقة عن يوم سارة، ونفرّق بين الحقيقة والرأي.',
+ task(1,'كيف يتوزع يوم سارة؟','حرّكي المؤشرات',`<div class="sliders">
+  <label class="sl"><span class="ic">📱</span><span>الشاشات</span><input type="range" id="r-scr" min="0" max="10" step="0.5" value="${S.scr}"><b class="v" id="o-scr">${S.scr} س</b></label>
+  <label class="sl"><span class="ic">📚</span><span>المذاكرة</span><input type="range" id="r-study" min="0" max="5" step="0.25" value="${S.study}"><b class="v" id="o-study">${S.study} س</b></label>
+  <label class="sl"><span class="ic">😴</span><span>النوم</span><input type="range" id="r-sleep" min="4" max="11" step="0.5" value="${S.sleep}"><b class="v" id="o-sleep">${S.sleep} س</b></label></div>
+  <div class="clocks" id="clocks"></div><div id="verdict"></div>`)+
+ task(2,'حقيقة أم رأي؟','اضغطي على الإجابة لكل عبارة',`<div class="qgrid" id="fo"></div>`));
+function whiteBind(){
+ const upd=()=>{$('#clocks').innerHTML=clockArt(S.scr,12,'#EF4E5A','الشاشات')+clockArt(S.study,12,'#3D7BFA','المذاكرة')+clockArt(S.sleep,12,'#22B573','النوم');
+  const r=S.study?(S.scr/S.study).toFixed(1):'∞';
+  $('#verdict').innerHTML=S.scr>S.study*2||S.sleep<8?`<div class="verdict bad">⚠️ وقت الشاشة يساوي ${r} أضعاف وقت المذاكرة${S.sleep<8?'، والنوم أقل من 8 ساعات يحتاجها المراهق عادةً':''}.</div>`:`<div class="verdict ok">✅ توزيع متوازن! وقت المذاكرة مناسب مقارنة بالشاشة.</div>`};
+ [['scr'],['study'],['sleep']].forEach(([k])=>$('#r-'+k).addEventListener('input',e=>{S[k]=+e.target.value;$('#o-'+k).textContent=S[k]+' س';upd();save()}));upd();
+ const draw=()=>{$('#fo').innerHTML=FACTS.map((f,i)=>{const a=S.fo[i],ok=a===f[1];
+  return `<div class="q ${a?(ok?'right':'wrong'):''}"><p>${f[0]}</p><div class="two"><button class="big ${a==='f'?'on':''}" data-i="${i}" data-v="f">🔍 حقيقة</button><button class="big ${a==='o'?'on':''}" data-i="${i}" data-v="o">💭 رأي</button></div>${a?`<span class="fb">${ok?'🌟 إجابة صحيحة!':f[1]==='f'?'هذه حقيقة لأنها يمكن قياسها':'هذا رأي، فهو حكم شخصي'}</span>`:''}</div>`}).join('')};
+ draw();
+ $('#fo').addEventListener('click',e=>{const b=e.target.closest('.big');if(!b)return;S.fo[b.dataset.i]=b.dataset.v;save();draw();
+  if(Object.keys(S.fo).length===FACTS.length){const n=FACTS.filter((f,i)=>S.fo[i]===f[1]).length;complete('white',`أحسنتِ! ${n} من ${FACTS.length} إجابات صحيحة`)}});
+}
+
+V.red=()=>station(HATS[1],'كل شخص في القصة يشعر بشيء مختلف. اختاري الشعور الأقرب لكل واحد.',
+ task(1,'خريطة المشاعر','شعور واحد لكل شخص',`<div class="people">${PEOPLE.map((p,i)=>`<div class="person">${avatar(p.av)}<b>${p.n}</b><span class="ask">${p.ask}</span>
+  <div class="emos">${EMOS.map(([e,t])=>`<button class="emo ${S.emo[i]===t?'on':''}" data-p="${i}" data-t="${t}" aria-pressed="${S.emo[i]===t}"><span>${e}</span>${t}</button>`).join('')}</div>
+  <span class="chosen" id="ch-${i}">${S.emo[i]?'تشعر بـ'+S.emo[i]:''}</span></div>`).join('')}</div>`));
+function redBind(){document.querySelector('.people').addEventListener('click',e=>{const b=e.target.closest('.emo');if(!b)return;const p=b.dataset.p;S.emo[p]=b.dataset.t;save();
+ b.parentNode.querySelectorAll('.emo').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('#ch-'+p).textContent=(p==3?'أشعر بـ':'تشعر بـ')+S.emo[p];
+ if(PEOPLE.every((x,i)=>S.emo[i]))complete('red','رائع! فهمتِ مشاعر الجميع 💛')})}
+
+V.black=()=>station(HATS[2],'لنكن حذرين: ماذا سيحدث لسارة إذا استمرت على هذا الحال؟',
+ task(1,'ما المخاطر التي ترينها؟','اختاري 3 على الأقل',`<div class="picks" id="risks" style="--c:var(--red)">${RISKS.map((r,i)=>`<button class="pk ${S.risks.includes(i)?'on':''}" data-i="${i}" aria-pressed="${S.risks.includes(i)}"><span class="em">${r[0]}</span><span>${r[1]}</span></button>`).join('')}</div>
+ <div class="gauge" id="gauge"></div>`));
+function gaugeSVG(p){const a=Math.PI*(1-p),x=100+70*Math.cos(a),y=100-70*Math.sin(a);
+ return `<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100 A80 80 0 0 1 73 25" stroke="#22B573" stroke-width="18" fill="none"/><path d="M73 25 A80 80 0 0 1 127 25" stroke="#FFC233" stroke-width="18" fill="none"/><path d="M127 25 A80 80 0 0 1 180 100" stroke="#EF4E5A" stroke-width="18" fill="none"/><line x1="100" y1="100" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="var(--ink)"/></svg>`}
+function blackBind(){const upd=()=>{const t=S.risks.reduce((a,i)=>a+RISKS[i][2],0),m=RISKS.reduce((a,r)=>a+r[2],0),p=t/m;
+ $('#gauge').innerHTML=gaugeSVG(p)+`<b>مستوى الخطورة: ${p<.34?'منخفض':p<.67?'متوسط':'مرتفع'}</b>`};upd();
+ $('#risks').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const i=+b.dataset.i,k=S.risks.indexOf(i);k>-1?S.risks.splice(k,1):S.risks.push(i);b.classList.toggle('on');b.setAttribute('aria-pressed',k===-1);save();upd();
+ if(S.risks.length>=3)complete('black','ممتاز! حددتِ المخاطر بدقة 🛡️')})}
+
+V.yellow=()=>station(HATS[3],'الأجهزة ليست شراً كلها! لنكتشف متى تكون مفيدة لسارة.',
+ task(1,'مفيد أم ضار؟','اضغطي على الإجابة لكل استخدام',`<div class="qgrid" id="yb">${''}</div>`)+
+ `<div class="verdict ok" style="color:var(--ink);background:color-mix(in srgb,var(--yellow) 25%,var(--paper))">☀️ لو نجحت سارة في التوازن: سترجع لمستواها، وتنام جيداً، وتستخدم هاتفها للتعلّم والمتعة معاً.</div>`);
+function yellowBind(){const draw=()=>{$('#yb').innerHTML=BEN.map((b,i)=>{const a=S.yb[i],ok=a===b[1];
+ return `<div class="q ${a?(ok?'right':'wrong'):''}"><p>${b[0]}</p><div class="two"><button class="big ${a==='1'?'on':''}" data-i="${i}" data-v="1">👍 مفيد</button><button class="big ${a==='0'?'on':''}" data-i="${i}" data-v="0">👎 ضار</button></div>${a?`<span class="fb">${ok?'🌟 صحيح!':b[1]==='1'?'هذا استخدام مفيد للتعلم':'هذا يضر بالدراسة والنوم'}</span>`:''}</div>`}).join('')};draw();
+ $('#yb').addEventListener('click',e=>{const b=e.target.closest('.big');if(!b)return;S.yb[b.dataset.i]=b.dataset.v;save();draw();
+ if(Object.keys(S.yb).length===BEN.length){const n=BEN.filter((x,i)=>S.yb[i]===x[1]).length;complete('yellow',`رائع! ${n} من ${BEN.length} إجابات صحيحة ☀️`)}})}
+
+V.green=()=>station(HATS[4],'وقت الإبداع! اختاري الحلول التي تعجبك، وأضيفي فكرتك الخاصة.',
+ task(1,'بنك الأفكار','اختاري 3 أفكار على الأقل',`<div class="picks" id="ideas" style="--c:var(--green)">${[...IDEAS,...S.own.map(t=>['💡',t])].map((d,i)=>`<button class="pk ${S.ideas.includes(d[1])?'on':''}" data-t="${encodeURIComponent(d[1])}" aria-pressed="${S.ideas.includes(d[1])}"><span class="em">${d[0]}</span><span>${esc(d[1])}</span></button>`).join('')}</div>`)+
+ task(2,'فكرتي الخاصة','اختياري',`<div class="own"><input type="text" id="ownIn" placeholder="اكتبي فكرة جديدة لمساعدة سارة..."><button class="btn" id="ownBtn" style="--accent:var(--green)">أضيفي 💡</button></div>`));
+function greenBind(){
+ $('#ideas').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const t=decodeURIComponent(b.dataset.t),k=S.ideas.indexOf(t);k>-1?S.ideas.splice(k,1):S.ideas.push(t);b.classList.toggle('on');b.setAttribute('aria-pressed',k===-1);save();
+  if(S.ideas.length>=3)complete('green','أفكار مبدعة! 💡')});
+ const add=()=>{const v=$('#ownIn').value.trim();if(!v)return;S.own.push(v);S.ideas.push(v);save();render();toast('أُضيفت فكرتك واختيرت')};
+ $('#ownBtn').onclick=add;$('#ownIn').onkeydown=e=>{if(e.key==='Enter')add()};
+}
+
+V.blue=()=>{const h=HATS[5];const ideas=S.ideas.length?S.ideas:[];
+ return station(h,'لنجمع كل ما فكرنا فيه، ونصنع خطة أسبوعية تلتزم بها سارة.',
+ task(1,'ماذا قالت القبعات؟','',`<div class="summary">${[
+  [HATS[0],`${S.scr} ساعات شاشة مقابل ${S.study} ساعة مذاكرة يومياً.`],
+  [HATS[1],PEOPLE.map((p,i)=>S.emo[i]?`${p.n}: ${S.emo[i]}`:'').filter(Boolean).join(' · ')||'لم تُختر المشاعر بعد'],
+  [HATS[2],S.risks.map(i=>RISKS[i][1]).join('، ')||'لم تُحدَّد المخاطر بعد'],
+  [HATS[3],'منصات التعلم والتذكير بالواجبات وتعلّم المهارات استخدامات مفيدة.'],
+  [HATS[4],ideas.map(esc).join('، ')||'لم تُختر الأفكار بعد']
+ ].map(([x,t])=>`<div class="sum" style="--c:${x.id==='white'?'#8A93B8':x.c}">${hat(x.solid)}<div><b>${x.role}:</b> ${t}</div></div>`).join('')}</div>`)+
+ task(2,'صممي الخطة','',`<div class="sliders">
+  <label class="sl"><span class="ic">📱</span><span>حد الشاشة اليومي</span><input type="range" id="r-limit" min="0.5" max="4" step="0.5" value="${S.limit}"><b class="v" id="o-limit">${S.limit} س</b></label>
+  <label class="sl"><span class="ic">📚</span><span>المذاكرة اليومية</span><input type="range" id="r-pstudy" min="1" max="4" step="0.5" value="${S.pstudy}"><b class="v" id="o-pstudy">${S.pstudy} س</b></label>
+  <label class="sl"><span class="ic">🌙</span><span>إطفاء الأجهزة</span><input type="range" id="r-off" min="0" max="4" step="1" value="${['8:30','9:00','9:30','10:00','10:30'].indexOf(S.off)}"><b class="v" id="o-off">${S.off}</b></label></div>
+  <div class="week" id="week"></div>`)+
+ task(3,'اعتماد الخطة','',`<div class="navbar" style="justify-content:flex-start"><button class="btn" id="approve" style="--accent:var(--blue)" ${doneCount()<5&&!S.done.blue?'disabled':''}>اعتمدي الخطة ✓</button>${doneCount()<5&&!S.done.blue?`<span class="hint">أكملي القبعات الخمس الأولى أولاً (${doneCount()} من 5)</span>`:''}</div>`))};
+function blueBind(){const OFF=['8:30','9:00','9:30','10:00','10:30'];
+ const wk=()=>{$('#week').innerHTML=DAYS.map((d,i)=>{const we=i>=5;return `<div class="day"><b>${d}</b><span class="s">📚 ${we?Math.max(S.pstudy-1,.5):S.pstudy} س</span><span class="p">📱 ${we?S.limit+1:S.limit} س</span></div>`}).join('')};wk();
+ ['limit','pstudy'].forEach(k=>$('#r-'+k).addEventListener('input',e=>{S[k]=+e.target.value;$('#o-'+k).textContent=S[k]+' س';wk();save()}));
+ $('#r-off').addEventListener('input',e=>{S.off=OFF[+e.target.value];$('#o-off').textContent=S.off;save()});
+ $('#approve').onclick=()=>{if(!S.ideas.length){toast('اختاري فكرة واحدة على الأقل في القبعة الخضراء');return}complete('blue','اعتُمدت الخطة! 🎉');burst(120);setTimeout(()=>go(7),700)};
+}
+
+V.cert=()=>{const all=doneCount()===6;return `<section class="station" style="--c:var(--blue)">
+ <div class="hero"><div><span class="tag" style="--c:var(--blue)">النتيجة</span><h2>${all?'أحسنتِ! أكملتِ المعمل':'شهادة الإنجاز تنتظرك'}</h2>
+ <p class="lead">${all?'لبستِ القبعات الست وصنعتِ خطة تساعد سارة على التوازن بين الشاشة والكتاب.':`أنجزتِ ${doneCount()} من 6 قبعات. أكملي البقية لتظهر خطة سارة كاملة.`}</p></div><div class="art">${BALANCE}</div></div>
+ <div class="cert" id="cert">
+  <h3>📜 عقد التزام سارة</h3>
+  <ul>
+   <li>لن يزيد وقت الشاشة الترفيهي على <b>${S.limit} ساعة</b> في أيام الدراسة.</li>
+   <li>سأذاكر <b>${S.pstudy} ساعة</b> يومياً قبل أي استخدام للترفيه.</li>
+   <li>أطفئ أجهزتي الساعة <b>${S.off} مساءً</b> لأنام جيداً.</li>
+   ${S.ideas.map(t=>`<li>${esc(t)}</li>`).join('')}
+  </ul>
+  <p>نراجع الخطة مع الأسرة كل خميس، والمكافأة عند الالتزام أسبوعاً كاملاً: نزهة عائلية 🎈</p>
+  <div class="sign"><span>توقيع الطالبة: سارة ✍️</span><span>المدة: 4 أسابيع</span></div>
+ </div>
+ <div class="navbar"><button class="btn ghost" data-go="6">→ عدّلي الخطة</button><button class="btn ghost" id="copy">نسخ العقد</button><button class="btn ghost" id="reset">ابدئي من جديد</button></div>
+ <div class="hatgrid" aria-label="نجوم القبعات">${HATS.map(h=>`<div class="hg" style="--c:${h.id==='white'?'#8A93B8':h.c};cursor:default;opacity:${S.done[h.id]?1:.4}">${hat(h.solid)}<b>${S.done[h.id]?'⭐ ':''}${h.name}</b><span>${h.role}</span></div>`).join('')}</div>
+ </section>`};
+function certBind(){
+ $('#copy').onclick=()=>{const t=$('#cert').innerText;navigator.clipboard.writeText(t).then(()=>toast('نُسخ العقد 📋')).catch(()=>{const r=document.createRange();r.selectNodeContents($('#cert'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('حدّدنا النص، انسخيه يدوياً')})};
+ $('#reset').onclick=function(){if(this.dataset.c){try{localStorage.removeItem('sara-hats-v2')}catch(e){};location.reload()}else{this.dataset.c=1;this.textContent='اضغطي مرة أخرى للتأكيد'}};
+ if(doneCount()===6)burst(80);
+}
+
+const BIND={white:whiteBind,red:redBind,black:blackBind,yellow:yellowBind,green:greenBind,blue:blueBind,cert:certBind};
+function render(){const k=STEPS[S.step].k;$('#stage').innerHTML=V[k]();BIND[k]&&BIND[k]();
+ $('#stage').querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)))}
+
+/* confetti */
+const cv=$('#cf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;
+ const cols=['#EF4E5A','#FFC233','#22B573','#3D7BFA','#7B5CE6'];
+ for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,s:Math.random()*6+4,c:cols[i%5],r:Math.random()*6,life:90});
+ if(!raf)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0);
+ parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+ raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+renderSteps();render();
+</script>
+
+</body>
+</html>
